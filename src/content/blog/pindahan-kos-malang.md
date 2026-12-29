@@ -1,7 +1,10 @@
 ---
 title: "Pindahan Kos di Malang Setelah Lulus: Cara Kirim Barang Pulang"
-description: "Yang perlu disiapkan mahasiswa di Malang sebelum mengirim barang kos ke kota asal."
+description: >-
+  Yang perlu disiapkan mahasiswa di Malang sebelum mengirim barang kos ke kota
+  asal.
 date: 2026-12-29
+image: /images/angkut-kulkas.webp
 ---
 Masa kontrak kos habis, wisuda selesai, lalu barang empat tahun harus dibawa pulang. Mulai dari tiga hal ini.
 
