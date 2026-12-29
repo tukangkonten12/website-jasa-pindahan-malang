@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import s from '../data/site.json';
+const rute = [['Surabaya','Rute pendek. Cocok untuk pindah kerja atau pindah kos.'],['Yogyakarta','Banyak dipakai mahasiswa dan keluarga yang pindah tugas.'],['Semarang dan Solo','Untuk rumah tangga maupun barang usaha ke Jawa Tengah.'],['Jakarta dan Bogor, Depok, Tangerang, Bekasi','Perjalanan jauh, jadi packing perlu lebih rapat.'],['Bandung','Sampaikan alamat lengkap karena akses perumahan beragam.'],['Banyuwangi dan Jember','Pengiriman ke wilayah timur Jawa Timur.'],['Denpasar dan Badung','Menyeberang lewat Ketapang–Gilimanuk, jadwal mengikuti antrean kapal.']];
+---
+<Base title="Rute Pindahan Malang ke Jawa dan Bali | Pilar Transport" description="Pindahan antarkota dari Malang atau menuju Malang: Surabaya, Jogja, Jakarta, Bandung, Bali, dan lainnya.">
+<section class="muda"><div class="w"><h1>Rute pindahan dari dan ke Malang</h1><p>Semua rute di bawah berlaku dua arah. Kota lain di Jawa dan Bali bisa ditanyakan.</p></div></section>
+<section><div class="w kisi">{rute.map(([k,t]) => <div class="kartu"><div><h2>Malang ⇄ {k}</h2><p>{t}</p><p><a href={`https://wa.me/${s.wa}?text=${encodeURIComponent('Halo, saya mau tanya pindahan Malang - ' + k)}`}>Tanya biaya rute ini</a></p></div></div>)}</div></section>
+</Base>

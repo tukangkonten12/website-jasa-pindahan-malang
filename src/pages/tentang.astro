@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import s from '../data/site.json';
+const wa = `https://wa.me/${s.wa}`;
+const nilai = [['Jujur soal biaya','Penawaran ditulis jelas sebelum tim berangkat.'],['Hati-hati','Cara kemas disesuaikan dengan jenis barang.'],['Tepat jadwal','Armada sendiri membuat koordinasi lebih terkontrol.'],['Kerja tim','Kru, sopir, dan CS saling berkabar sampai serah terima.']];
+const galeri = [['muat-motor-ke-truk','Motor dimuat ke truk box'],['angkut-kulkas','Mengangkat kulkas'],['packing-kardus','Menyiapkan kardus'],['angkut-televisi','Mengangkat televisi'],['truk-box-pilar','Truk box Pilar Transport'],['truk-box-beriringan','Truk box beriringan']];
+const klien = [['pangkalindo','PT Pangkalindo Cetak Kemas'],['mito','Mito Electronics'],['sci','PT Selalu Cinta Indonesia'],['cosmos','Cosmos'],['arkof','PT Aroma Kopikrim Indonesia'],['espera-satya','PT Espera Satya'],['jne','JNE Express'],['etercon','PT Etercon Pharma'],['dettol','Dettol'],['pandafood','PT Pandafood Kreasi Indonesia'],['onna','Onna']];
+---
+<Base title="Tentang Kami | Jasa Pindahan Malang Pilar Transport" description="Profil Pilar Transport: perusahaan jasa pindahan berbadan hukum PT yang melayani Malang Raya." ajak={false}>
+<div class="sampul"><div class="w"><p>Armada Pilar Transport</p><h1>Siapa yang mengangkut barang Anda</h1><p>Jasa pindahan dan sewa truk untuk perorangan maupun perusahaan, dari Malang ke berbagai kota di Jawa dan Bali.</p></div></div>
+<section><div class="w dua atas"><div><h2>Tentang Pilar Transport</h2>
+<p>Pilar Transport adalah perusahaan jasa pindahan dan sewa truk dengan sopir yang berkantor pusat di Semarang.</p>
+<p>Di Malang, kebutuhan yang kami layani mulai dari pindahan kos hingga pengiriman antarkota untuk usaha.</p>
+</div>
+<div><div class="legal"><h3>Sekilas perusahaan</h3><p>Berbadan hukum PT<br>9+ tahun beroperasi<br>3.500+ pindahan selesai</p></div>
+<h3>Yang kami kerjakan</h3><ul><li>Pindahan rumah, kos, dan apartemen</li><li>Pindahan kantor dan gudang</li><li>Sewa truk dengan sopir</li></ul></div></div></section>
+<div class="w"><div class="seru"><h2>Ada pertanyaan soal pindahan Anda?</h2><a class="btn putih" href={wa}>Hubungi sekarang</a></div></div>
+<section><div class="w dua"><img src="/images/muat-motor-ke-truk.webp" alt="Motor dan barang dimuat ke truk box" loading="lazy"><div><h2 class="bergaris">Nilai kerja kami</h2><div class="empat">{nilai.map(([j,t]) => <div><h3>{j}</h3><p>{t}</p></div>)}</div><a class="btn" href={wa}>Hubungi sekarang</a></div></div></section>
+<section class="muda"><div class="w"><h2>Galeri pekerjaan</h2><div class="kisi">{galeri.map(([f,c]) => <figure class="kartu" style="margin:0"><img src={`/images/${f}.webp`} alt={c} loading="lazy"><div><figcaption>{c}</figcaption></div></figure>)}</div></div></section>
+<section><div class="w"><h2>Klien Pilar Transport</h2><ul class="klien">{klien.map(([f,n]) => <li><img src={`/klien/${f}.webp`} alt={`Logo ${n}`} loading="lazy"></li>)}</ul></div></section>
+<section><div class="w"><div class="penutup"><h2>Siap pindah bersama kami?</h2><p>Kirim daftar barang dan rute, CS kami bantu hitungkan.</p><a class="btn" href={wa}>Minta penawaran</a></div></div></section>
+</Base>
+<style>
+.sampul{min-height:460px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(8,38,64,.92),rgba(8,38,64,.35)),url('/images/truk-box-di-jalan.webp') center 62%/cover}
+.sampul .w{width:100%}.sampul h1{max-width:14ch}.sampul p{max-width:46ch}
+.dua.atas{align-items:start}
+.legal{background:#0d2c47;color:#fff;border-radius:14px;padding:8px 24px;margin-bottom:24px}
+.seru{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;background:#1b75bb;color:#fff;border-radius:14px;padding:48px}.seru h2{margin:0;max-width:20ch}
+.bergaris::after{content:'';display:block;width:56px;height:3px;background:#1b75bb;margin-top:10px}
+.empat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px;margin-bottom:16px}
+.penutup{text-align:center;color:#fff;border-radius:14px;padding:72px 24px;background:linear-gradient(rgba(8,38,64,.82),rgba(8,38,64,.82)),url('/images/truk-box-beriringan.webp') center/cover}
+.klien{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;list-style:none;padding:0}.klien li{display:grid;place-items:center;width:170px;height:100px;padding:14px;background:#fff;border:1px solid #dde6ee;border-radius:12px}.klien img{max-width:100%;max-height:70px;width:auto;height:auto}
+</style>

@@ -1,0 +1,55 @@
+---
+import s from '../data/site.json';
+const { title, description, ajak = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const wa = `https://wa.me/${s.wa}?text=${encodeURIComponent('Halo Pilar Transport, saya mau tanya biaya pindahan di Malang')}`;
+const menu = [['/','Beranda'],['/layanan/','Layanan'],['/armada/','Armada'],['/rute/','Rute'],['/tentang/','Tentang'],['/blog/','Blog'],['/kontak/','Kontak']];
+const sosmed = [['Instagram','https://www.instagram.com/pilar.transport/'],['TikTok','https://www.tiktok.com/@pilar.transport'],['Threads','https://www.threads.com/@pilar.transport'],['Google Maps','https://maps.app.goo.gl/DHyDjTNswyqhVyuZ7']];
+const ld = {sameAs:sosmed.map(x=>x[1]),'@context':'https://schema.org','@type':'MovingCompany',name:'Pilar Transport',url:Astro.site,telephone:'+'+s.wa,email:'admin.pilartransport@gmail.com',address:{'@type':'PostalAddress',streetAddress:'Jl. Liman Mukti Utara I No.447, Pedurungan Kidul',addressLocality:'Semarang',postalCode:'50192',addressCountry:'ID'},areaServed:s.area.split(', ')};
+---
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b75bb">
+<title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:image" content={new URL('/images/truk-box-di-jalan.webp', Astro.site)}>
+<link rel="icon" href="/favicon.png"><link rel="sitemap" href="/sitemap-index.xml">
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head><body>
+<header><div class="w"><a class="merek" href="/"><img src="/logo.webp" alt="" height="38">Pilar Transport</a>
+<nav>{menu.map(([h,n]) => <a href={h} class={Astro.url.pathname===h?'aktif':''}>{n}</a>)}</nav>
+<a class="btn" href={wa}>Minta penawaran</a></div></header>
+<main><slot /></main>
+{ajak && <section class="ajak"><div class="w"><div><h2>Siap pindahan tanpa ribet?</h2><p>Kirim daftar barang lewat WhatsApp untuk estimasi biaya gratis.</p></div><p><a class="btn putih" href={wa}>Cek biaya via WhatsApp</a> <a class="btn garis" href={`tel:+${s.wa}`}>{s.telepon}</a></p></div></section>}
+<footer><div class="w kolom">
+<div><a class="merek" href="/"><img src="/logo.webp" alt="" height="34">Pilar Transport</a><p>Jasa pindahan untuk Malang Raya, bagian dari <a href="https://pilartransport.com">Pilar Transport</a>.</p></div>
+<div><h3>Halaman</h3>{menu.map(([h,n]) => <a href={h}>{n}</a>)}</div>
+<div><h3>Area layanan</h3>{s.area.split(', ').map(a => <span>{a}</span>)}</div>
+<div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:admin.pilartransport@gmail.com">admin.pilartransport@gmail.com</a><p class="sosmed">{sosmed.map(([n,h]) => <a href={h} rel="noopener" target="_blank" aria-label={n} title={n}><img src={`/icons/${n.toLowerCase().replace(' ','')}.svg`} alt="" width="20" height="20"></a>)}</p></div>
+</div><div class="w hak">© {new Date().getFullYear()} Pilar Transport</div></footer>
+<a class="wa" href={wa}>Chat WhatsApp</a>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#14202b}
+a{color:#1b75bb}img{max-width:100%}.w{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e8ee;z-index:5}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:12px}
+.merek{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:18px}nav a{text-decoration:none;color:#44515e;font-weight:600;font-size:.95rem}nav a.aktif{color:#1b75bb}
+.btn{display:inline-block;background:#1b75bb;color:#fff;padding:11px 20px;border-radius:8px;font-weight:700;text-decoration:none;margin:4px 0}
+.putih{background:#fff;color:#14202b}.garis{background:none;color:inherit;border:2px solid #7fb4de}
+section{padding:56px 0}.muda{background:#eef6fd}
+h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em}h2{font-size:1.8rem;line-height:1.2;margin:0 0 .6em}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.dua img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.kisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.kartu{border:1px solid #dde6ee;border-radius:12px;overflow:hidden;background:#fff}.kartu img{width:100%;height:200px;object-fit:cover}.kartu div{padding:4px 18px}
+.cip{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.cip li{border:1px solid #cddbe8;border-radius:30px;padding:5px 14px;background:#fff;font-size:.9rem}
+.tabel{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #d5e3ef}th{background:#1b75bb;color:#fff}
+summary{cursor:pointer;font-weight:700;padding:14px 0;border-top:1px solid #dde6ee}
+.ajak{background:#185f99;color:#fff}.ajak .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}.ajak h2{margin:0}
+footer{background:#13161b;color:#aab4bf;padding:48px 0 24px}footer a{color:#dfe6ee;text-decoration:none}footer h3{color:#fff;font-size:1rem}
+.kolom{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}.kolom>div:not(:first-child)>*{display:block;margin-bottom:8px}
+footer .merek{color:#fff}footer .merek img{background:#fff;padding:4px;border-radius:8px;height:44px;width:auto}.hak{border-top:1px solid #2b313a;margin-top:28px;padding-top:18px;font-size:.85rem}
+.wa{position:fixed;right:16px;bottom:16px;z-index:9;background:#1b75bb;color:#fff;border:2px solid #fff;padding:13px 22px;border-radius:40px;font-weight:700;text-decoration:none}
+footer{padding-bottom:90px}
+.kolom>div>p.sosmed{display:flex;flex-wrap:wrap;gap:12px}.sosmed a{display:grid;place-items:center;width:42px;height:42px;border:1px solid #3a424d;border-radius:50%}.sosmed img{filter:invert(1)}
+</style>

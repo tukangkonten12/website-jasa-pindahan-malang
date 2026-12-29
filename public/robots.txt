@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jasapindahanmalang.my.id/sitemap-index.xml

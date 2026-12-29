@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import s from '../data/site.json';
+import { layanan } from '../data/isi.js';
+---
+<Base title="Jasa Pindahan Malang dan Batu | Pilar Transport" description="Jasa pindahan di Kota Malang, Kabupaten Malang, dan Batu, juga antarkota se-Jawa dan Bali.">
+<section class="muda"><div class="w dua"><div>
+<h1>Pindahan dari dan ke Malang tanpa repot mencari truk sendiri</h1>
+<p>Pilar Transport mengurus angkutan barang di Malang Raya serta rute Jawa dan Bali, baik yang berangkat dari Malang maupun yang menuju ke sana.</p>
+<p><a class="btn" href={`https://wa.me/${s.wa}`}>Tanya jadwal dan biaya</a> <a class="btn garis" href="/rute/">Lihat rute</a></p>
+<ul class="cip"><li>Berbadan hukum PT</li><li>CS 24 jam</li><li>Armada sendiri</li></ul></div>
+<img src="/images/truk-box-di-jalan.webp" alt="Truk box Pilar Transport melaju di jalan" fetchpriority="high"></div></section>
+<section><div class="w"><h2>Siapa yang biasanya memakai jasa kami</h2><div class="kisi">{layanan.map(([j,t,f]) => <article class="kartu"><img src={`/images/${f}.webp`} alt={j} loading="lazy"><div><h3>{j}</h3><p>{t}</p></div></article>)}</div><p><a href="/layanan/">Semua layanan</a></p></div></section>
+<section class="muda"><div class="w dua"><img src="/images/truk-box-beriringan.webp" alt="Dua truk box Pilar Transport beriringan" loading="lazy"><div><h2>Sebelum memesan</h2><p>Jalan menuju kos di sekitar kampus sering sempit, dan sebagian wilayah Batu menanjak. Foto akses rumah Anda membantu kami memilih ukuran truk yang bisa masuk.</p><p><a href="/kontak/">Kirim detail pindahan</a></p></div></div></section>
+</Base>
