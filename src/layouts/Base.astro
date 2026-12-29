@@ -23,7 +23,7 @@ const ld = {sameAs:sosmed.map(x=>x[1]),'@context':'https://schema.org','@type':'
 <div><a class="merek" href="/"><img src="/logo.webp" alt="" height="34">Pilar Transport</a><p>Jasa pindahan untuk Malang Raya, bagian dari <a href="https://pilartransport.com">Pilar Transport</a>.</p></div>
 <div><h3>Halaman</h3>{menu.map(([h,n]) => <a href={h}>{n}</a>)}</div>
 <div><h3>Area layanan</h3>{s.area.split(', ').map(a => <span>{a}</span>)}</div>
-<div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:admin.pilartransport@gmail.com">admin.pilartransport@gmail.com</a><p class="sosmed">{sosmed.map(([n,h]) => <a href={h} rel="noopener" target="_blank" aria-label={n} title={n}><img src={`/icons/${n.toLowerCase().replace(' ','')}.svg`} alt="" width="20" height="20"></a>)}</p></div>
+<div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:admin.pilartransport@gmail.com">admin.pilartransport@gmail.com</a><span>Pool armada Malang (bukan kantor): Jl. Jaksa Agung Suprapto, Rampal Celaket, Klojen, Kota Malang</span><p class="sosmed">{sosmed.map(([n,h]) => <a href={h} rel="noopener" target="_blank" aria-label={n} title={n}><img src={`/icons/${n.toLowerCase().replace(' ','')}.svg`} alt="" width="20" height="20"></a>)}</p></div>
 </div><div class="w hak">© {new Date().getFullYear()} Pilar Transport</div></footer>
 <a class="wa" href={wa}>Chat WhatsApp</a>
 </body></html>
