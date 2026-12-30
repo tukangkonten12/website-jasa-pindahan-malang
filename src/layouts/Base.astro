@@ -8,6 +8,20 @@ const sosmed = [['Instagram','https://www.instagram.com/pilar.transport/'],['Tik
 const ld = {sameAs:sosmed.map(x=>x[1]),'@context':'https://schema.org','@type':'MovingCompany',name:'Pilar Transport',url:Astro.site,telephone:'+'+s.wa,email:'admin.pilartransport@gmail.com',address:{'@type':'PostalAddress',streetAddress:'Jl. Liman Mukti Utara I No.447, Pedurungan Kidul',addressLocality:'Semarang',postalCode:'50192',addressCountry:'ID'},areaServed:s.area.split(', ')};
 ---
 <html lang="id"><head>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=GTM-NTXQ2T84"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GTM-NTXQ2T84');
+
+  document.addEventListener('click', function(e){
+    if (e.target.closest('a[href^="https://wa.me/"]')) gtag('event', 'klik_whatsapp');
+  });
+  document.addEventListener('submit', function(e){
+    if (e.target.id === 'form') gtag('event', 'klik_whatsapp');
+  });
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b75bb">
 <title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:image" content={new URL('/images/truk-box-di-jalan.webp', Astro.site)}>
